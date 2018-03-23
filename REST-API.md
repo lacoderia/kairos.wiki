@@ -1,5 +1,5 @@
-#General   
-##Response   
+# General   
+## Response   
 The response for all services follows the JSON API standard with the following structure:  
 - {"resource":{"attribute":"value"}} OR
 - {"resources":[{"attribute":"value"},{"attribute":"value"}]} OR
@@ -11,7 +11,7 @@ Examples:
 
 `{"errors":[{"id":"not_found","title":"Not found record not found"}]}`
 
-#Services  
+# Services  
 ## Authentication  
 ### Login  
 POST /users/sign_in  
