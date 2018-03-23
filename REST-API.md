@@ -21,8 +21,8 @@ Logins a user
     - email (string)
     - password (string)   
 
-**Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active}   
+**Result data:**  
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}   
 - headers: {access-token, uid, client, expiry, token-type}   
 
 ### Logout  
