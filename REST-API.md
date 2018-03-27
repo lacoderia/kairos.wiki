@@ -37,4 +37,63 @@ Obtains the logged user's session, if there's any
 - headers: {access-token, uid, client, expiry, token-type}   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, email, classes_left, last_class_purchased, picture, uid, active, coupon, credits}  
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}  
+
+### Password recovery  
+POST /users/password   
+Sends the request for password recovery  
+**Parameters:**  
+- utf8 = with value "V" (string)
+- user = a user object
+    - email (string)   
+
+**Result data structure:**  
+- user: {id, first_name, last_name, email, active}     
+- token
+
+### Password change  
+
+The reset password e-mail will include the link: to http://parana.com?reset_password_token=[TOKEN]. The form should be submitted following these parameters:   
+
+PUT /auth/password   
+Changes the password  
+**Parameters:**  
+- utf8 = with value "V" (string)
+- user = a user object
+    - reset_password_token (string)
+    - password (string)
+    - password_confirmation (string)   
+
+**Result data structure:**  
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}   
+
+## User  
+### By external ID  
+GET /users/by_external_id  
+Gets a user by its external id (from the external system)  
+**Parameters:** 
+- external_id (integer)   
+
+**Result data:**  
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}   
+
+## Shipping Address   
+### Create  
+POST /shipping_addresses  
+Creates a shipping address for the logged in user  
+**Parameters(obtained by sign up or sign in):**  
+- headers: {access-token, uid, client, expiry, token-type}   
+- shipping address: { address (string), zip (string), country (string), state (string), location (string)}  
+
+**Result data:**  
+- shipping address: {id, address, zip, country, state, location}   
+
+### Update  
+PUT /shipping_addresses/[shipping_address_id]
+Updates a shipping address for the logged in user   
+**Parameters(obtained by sign up or sign in):**  
+- headers: {access-token, uid, client, expiry, token-type}   
+- shipping address: { address (string), zip (string), country (string), state (string), location (string)}  
+
+**Result data:**  
+- shipping address: {id, address, zip, country, state, location}   
