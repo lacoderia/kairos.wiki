@@ -70,7 +70,7 @@ Changes the password
 ## User  
 ### By external ID  
 GET /users/by_external_id  
-Gets a user by its external id (from the external system)  
+Gets a user by its external id (of the external system)  
 **Parameters:** 
 - external_id (integer)   
 
@@ -97,3 +97,24 @@ Updates a shipping address for the logged in user
 
 **Result data:**  
 - shipping address: {id, address, zip, country, state, location}   
+
+## Shipping Address   
+### Create  
+POST /invitations  
+Creates and sends an invitation for the logged in user   
+**Parameters(obtained by sign up or sign in):**  
+- headers: {access-token, uid, client, expiry, token-type}   
+- invitation: { recipient_name (string), recipient_email (string), user_id (int)}  
+
+**Result data:**  
+- invitation: {id, recipient_name, recipient_email, user_id, token, used}   
+
+### By user  
+GET /invitations/by_user   
+Gets the invitations created by the logged in user  
+**Parameters(obtained by sign up or sign in):**  
+- headers: {access-token, uid, client, expiry, token-type}
+
+**Result data:**  
+- invitations (array): [{id, recipient_name, recipient_email, user_id, token, used}]
+
