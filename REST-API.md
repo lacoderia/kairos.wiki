@@ -67,6 +67,28 @@ Changes the password
 **Result data structure:**  
 - user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}   
 
+### Register  
+
+POST /users/sign_up   
+Registers a new user. NOTE: It does not log in a user automatically, the user needs to be activated by the admin.  
+
+**Parameters:**
+- internal = a boolean outside the user object, to know if it comes from an internal or external source
+- user = a user object
+    - first_name (string)
+    - last_name (string)
+    - email (string)
+    - external_id (string)
+    - sponsor_external_id (string)
+    - placement_external_id (string)
+    - phone (string)
+    - password (required, string)
+    - password_confirmation (required, string)   
+
+**Result data structure:**  
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}   
+- headers: {access-token, uid, client, expiry, token-type}   
+
 ## User  
 ### By external ID  
 GET /users/by_external_id  
