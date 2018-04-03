@@ -22,7 +22,7 @@ Logins a user
     - password (string)   
 
 **Result data:**  
-- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}   
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email, transaction_number}   
 - headers: {access-token, uid, client, expiry, token-type}   
 
 ### Logout  
@@ -37,7 +37,7 @@ Obtains the logged user's session, if there's any
 - headers: {access-token, uid, client, expiry, token-type}   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}  
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email, transaction_number}  
 
 ### Password recovery  
 POST /users/password   
@@ -65,7 +65,7 @@ Changes the password
     - password_confirmation (string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}   
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email, transaction_number}   
 
 ### Register  
 
@@ -82,11 +82,12 @@ Registers a new user. NOTE: It does not log in a user automatically, the user ne
     - sponsor_external_id (string)
     - placement_external_id (string)
     - phone (string)
+    - transaction_number (string)
     - password (required, string)
     - password_confirmation (required, string)   
 
 **Result data structure:**  
-- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}   
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email, transaction_number}   
 - headers: {access-token, uid, client, expiry, token-type}   
 
 ## User  
@@ -97,7 +98,7 @@ Gets a user by its external id (of the external system)
 - external_id (integer)   
 
 **Result data:**  
-- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email}   
+- user: {id, first_name, last_name, external_id, sponsor_external_id, placement_external_id, phone, active, email, transaction_number}   
 
 ## Shipping Address   
 ### Create  
