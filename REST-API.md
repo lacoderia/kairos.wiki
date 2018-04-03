@@ -73,7 +73,6 @@ POST /users/sign_up
 Registers a new user. NOTE: It does not log in a user automatically, the user needs to be activated by the admin.  
 
 **Parameters:**
-- internal = a boolean outside the user object, to know if it comes from an internal or external source
 - user = a user object
     - first_name (string)
     - last_name (string)
